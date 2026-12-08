@@ -5,8 +5,8 @@ const fmt = new Intl.NumberFormat("ko-KR");
 
 interface Props {
   link: LinkItem;
-  /** null이면 클릭 수를 표시하지 않음 (DB 미연결 또는 로딩 중) */
-  count: number | null;
+  /** 클릭 수 (서버 값을 받기 전에는 0) */
+  count: number;
   bumped: boolean;
   onOpen: (id: string) => void;
 }
@@ -31,16 +31,14 @@ export default function LinkCard({ link, count, bumped, onOpen }: Props) {
           <span className="mt-0.5 block truncate text-[13px] text-stone-500 dark:text-stone-400">{link.desc}</span>
         )}
       </span>
-      {count !== null && (
-        <span
-          aria-label={`클릭 ${count}회`}
-          className={`shrink-0 rounded-full bg-white/60 px-2.5 py-1 text-xs font-medium tabular-nums ring-1 ring-white/70 transition duration-200 dark:bg-white/[0.07] dark:ring-white/10 ${
-            bumped ? "scale-110 text-[#c4683f] dark:text-[#f0a57c]" : "text-stone-500 dark:text-stone-400"
-          }`}
-        >
-          {fmt.format(count)}회
-        </span>
-      )}
+      <span
+        aria-label={`클릭 ${count}회`}
+        className={`shrink-0 rounded-full bg-white/60 px-2.5 py-1 text-xs font-medium tabular-nums ring-1 ring-white/70 transition duration-200 dark:bg-white/[0.07] dark:ring-white/10 ${
+          bumped ? "scale-110 text-[#c4683f] dark:text-[#f0a57c]" : "text-stone-500 dark:text-stone-400"
+        }`}
+      >
+        {fmt.format(count)}회
+      </span>
     </a>
   );
 }
