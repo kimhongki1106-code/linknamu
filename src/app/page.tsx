@@ -4,7 +4,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { LINKS, PROFILE } from "@/data/profile";
 
 // 와이어프레임(wireframe.png) 구성
-// ┌ 카드 ─────────────────┐
+// ┌ 화면 ─────────────────┐
 // │   (원형 프로필 사진)   │
 // │        이름           │
 // │      한줄 소개         │
@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <ThemeToggle />
-      <main className="mx-auto flex min-h-screen max-w-[420px] flex-col items-center px-4 pb-8 pt-[68px] sm:px-5 sm:pb-10 sm:pt-[72px]">
+      <main className="mx-auto flex min-h-screen max-w-[440px] flex-col items-center px-6 pb-12 pt-20 sm:px-8 sm:pb-16 sm:pt-24">
         <LinkBoard links={LINKS}>
           <ProfileHeader profile={PROFILE} />
         </LinkBoard>

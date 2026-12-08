@@ -57,9 +57,9 @@ export default function LinkBoard({ links, children }: Props) {
 
   return (
     <>
-      <div className="w-full rounded-3xl border border-slate-400/25 bg-white/70 px-[18px] pb-[22px] pt-9 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-8px_rgba(15,23,42,0.12)] backdrop-blur-xl backdrop-saturate-150 dark:border-slate-400/15 dark:bg-slate-800/60 dark:shadow-[0_1px_2px_rgba(0,0,0,0.3),0_8px_24px_-8px_rgba(0,0,0,0.5)] sm:rounded-[28px] sm:px-6 sm:pb-7 sm:pt-10">
+      <div className="w-full">
         {children}
-        <ul className="flex w-full flex-col gap-4 sm:gap-5">
+        <ul className="flex w-full flex-col gap-3.5 sm:gap-4">
           {links.map((link) => (
             <li key={link.id}>
               <LinkCard
@@ -73,10 +73,10 @@ export default function LinkBoard({ links, children }: Props) {
         </ul>
       </div>
 
-      <p className="mt-6 text-center text-[13px] text-slate-500 dark:text-slate-400">
+      <p className="mt-12 text-center text-[12px] tracking-wide text-stone-400 dark:text-stone-500">
         {total !== null && (
           <>
-            총 클릭 <strong className="font-bold text-sky-500 dark:text-sky-400">{fmt.format(total)}</strong>회 ·{" "}
+            총 클릭 <strong className="font-semibold text-stone-600 dark:text-stone-300">{fmt.format(total)}</strong>회 ·{" "}
           </>
         )}
         링크나무

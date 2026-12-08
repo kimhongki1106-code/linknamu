@@ -31,7 +31,7 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
         />
       </head>
-      <body className="min-h-screen bg-gradient-to-br from-slate-50 to-sky-100 font-sans text-slate-800 transition-colors duration-300 dark:from-[#0b1120] dark:to-[#0f2a3d] dark:text-slate-200">
+      <body className="min-h-screen font-sans text-stone-800 antialiased dark:text-stone-100">
         {children}
       </body>
     </html>

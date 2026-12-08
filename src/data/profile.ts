@@ -5,7 +5,7 @@ export type IconName = "github" | "linkedin" | "blog" | "instagram" | "youtube" 
 export interface Profile {
   name: string;
   bio: string;
-  /** public/ 폴더 기준 경로 (예: "/profile.jpg"). 비우면 이니셜 표시 */
+  /** public/ 폴더 기준 경로(예: "/profile.jpg") 또는 https URL. 비우면 이니셜 표시 */
   photo: string;
   initials: string;
 }
@@ -19,19 +19,18 @@ export interface LinkItem {
   url: string;
 }
 
-// TODO: 더미 값입니다. 실제 내용으로 교체하세요.
 export const PROFILE: Profile = {
   name: "김홍기",
-  bio: "세계 최강 바이브 코딩",
-  photo: "/profile-dummy.svg",
+  bio: "풀스택 개발자, 요즘에는 AI 개발에 관심이 많아요",
+  photo: "https://placehold.co/300x300/orange/white",
   initials: "HK",
 };
 
 // TODO: 더미 링크입니다. url과 설명을 실제 값으로 교체하세요.
 export const LINKS: LinkItem[] = [
   { id: "github", icon: "github", title: "GitHub", desc: "만들고 있는 프로젝트", url: "https://github.com/" },
-  { id: "linkedin", icon: "linkedin", title: "LinkedIn", desc: "경력과 이력", url: "https://www.linkedin.com/" },
-  { id: "blog", icon: "blog", title: "Blog", desc: "개발 기록", url: "https://example.com/blog" },
+  { id: "blog", icon: "linkedin", title: "블로그", desc: "개발 기록", url: "https://blog.naver.com/99070799" },
+  { id: "email", icon: "blog", title: "이메일", desc: "99070799@naver.com", url: "mailto:99070799@naver.com" },
 ];
 
 export const LINK_IDS = new Set(LINKS.map((l) => l.id));
